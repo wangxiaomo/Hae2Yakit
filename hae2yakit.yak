@@ -75,7 +75,8 @@ func yamlToJson(data) {
     return yakitJson
 }
 
-rsp, _, err := poc.Get(hae_yaml_url, poc.https(true), poc.appendHeaders({"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"}))
+isHttps = hae_yaml_url.StartsWith("https://")
+rsp, _, err := poc.Get(hae_yaml_url, poc.https(isHttps), poc.appendHeaders({"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"}))
 if err != nil {
     yakit.Error("获取失败，错误原因:%v",err)
 }
@@ -84,5 +85,4 @@ die(err)
 rspRaw = rsp.RawPacket
 headers, body = str.SplitHTTPHeadersAndBodyFromPacket(rspRaw)
 yakit.Text(yamlToJson(body))
-
 
